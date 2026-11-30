@@ -344,7 +344,8 @@ public final class JREUtils {
     }
 
     private static void initGraphicAndSoundEngine(boolean renderer) {
-        dlopen(DIR_NATIVE_LIB + "/libopenal.so");
+        // Audio stripped — PrivateLauncher runs NO_MUSIC
+        // dlopen(DIR_NATIVE_LIB + "/libopenal.so"); — removed
 
         if (!renderer) return;
 

@@ -70,10 +70,11 @@ public class VersionListView extends LinearLayout {
             versionArray = new JMinecraftVersionList.Version[0];
         }
 
-        releaseList = new FilteredSubList<>(versionArray, item -> item.type.equals("release"));
-        snapshotList = new FilteredSubList<>(versionArray, item -> item.type.equals("snapshot"));
-        betaList = new FilteredSubList<>(versionArray, item -> item.type.equals("old_beta"));
-        alphaList = new FilteredSubList<>(versionArray, item -> item.type.equals("old_alpha"));
+        // Locked to Fabric 1.21.11 release only
+        releaseList = new FilteredSubList<>(versionArray, item -> item.type.equals("release") && item.id.equals("1.21.1"));
+        snapshotList = new java.util.ArrayList<>();
+        betaList = new java.util.ArrayList<>();
+        alphaList = new java.util.ArrayList<>();
 
         fileRecyclerViewCreator = new FileRecyclerViewCreator(
                 context,

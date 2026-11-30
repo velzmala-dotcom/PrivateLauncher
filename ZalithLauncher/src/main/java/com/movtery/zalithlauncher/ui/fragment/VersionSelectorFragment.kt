@@ -1,16 +1,12 @@
 package com.movtery.zalithlauncher.ui.fragment
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.widget.doAfterTextChanged
-import com.google.android.material.tabs.TabLayout
-import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.movtery.anim.AnimPlayer
 import com.movtery.anim.animations.Animations
-import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.databinding.FragmentVersionBinding
 import com.movtery.zalithlauncher.ui.subassembly.versionlist.VersionSelectedListener
 import com.movtery.zalithlauncher.ui.subassembly.versionlist.VersionType
@@ -23,10 +19,6 @@ class VersionSelectorFragment : FragmentWithAnim(R.layout.fragment_version) {
     }
 
     private lateinit var binding: FragmentVersionBinding
-    private var release: TabLayout.Tab? = null
-    private var snapshot: TabLayout.Tab? = null
-    private var beta: TabLayout.Tab? = null
-    private var alpha: TabLayout.Tab? = null
     private var versionType: VersionType? = null
 
     override fun onCreateView(
@@ -40,22 +32,13 @@ class VersionSelectorFragment : FragmentWithAnim(R.layout.fragment_version) {
 
     @SuppressLint("UseCompatLoadingForDrawables")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        bindTab()
+        // Version locked to Fabric 1.21.11 — tab selector removed
+        versionType = VersionType.RELEASE
 
         binding.apply {
-            refresh(versionTab.getTabAt(versionTab.selectedTabPosition))
-
-            versionTab.addOnTabSelectedListener(object : OnTabSelectedListener {
-                override fun onTabSelected(tab: TabLayout.Tab) {
-                    refresh(tab)
-                }
-
-                override fun onTabUnselected(tab: TabLayout.Tab) {
-                }
-
-                override fun onTabReselected(tab: TabLayout.Tab) {
-                }
-            })
+            versionTab.visibility = View.GONE
+            version.setVersionType(versionType)
+            version.setFilterString("1.21.1")
 
             searchVersion.doAfterTextChanged { text ->
                 val string = text?.toString() ?: ""
@@ -75,39 +58,6 @@ class VersionSelectorFragment : FragmentWithAnim(R.layout.fragment_version) {
                     }
                 }
             })
-        }
-    }
-
-    private fun refresh(tab: TabLayout.Tab?) {
-        binding.apply {
-            setVersionType(tab)
-            version.setVersionType(versionType)
-        }
-    }
-
-    private fun setVersionType(tab: TabLayout.Tab?) {
-        versionType = when (tab) {
-            release -> VersionType.RELEASE
-            snapshot -> VersionType.SNAPSHOT
-            beta -> VersionType.BETA
-            alpha -> VersionType.ALPHA
-            else -> VersionType.RELEASE
-        }
-    }
-
-    private fun bindTab() {
-        binding.apply {
-            release = versionTab.newTab().setText(getString(R.string.generic_release))
-            snapshot = versionTab.newTab().setText(getString(R.string.version_snapshot))
-            beta = versionTab.newTab().setText(getString(R.string.version_beta))
-            alpha = versionTab.newTab().setText(getString(R.string.version_alpha))
-
-            versionTab.addTab(release!!)
-            versionTab.addTab(snapshot!!)
-            versionTab.addTab(beta!!)
-            versionTab.addTab(alpha!!)
-
-            versionTab.selectTab(release)
         }
     }
 
